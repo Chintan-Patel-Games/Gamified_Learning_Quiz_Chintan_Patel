@@ -1,0 +1,14 @@
+{
+  "questions": [
+    {
+      "question": "What color is the sky?",
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "correctAnswer": 0
+    }
+  ]
+}

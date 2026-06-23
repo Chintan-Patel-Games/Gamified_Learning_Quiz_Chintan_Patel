@@ -3,7 +3,7 @@ using System;
 namespace GamifiedQuiz.Quiz.Question
 {
     [Serializable]
-    public class QuestionData
+    public class QuestionModel
     {
         public string question;
         public string[] options;

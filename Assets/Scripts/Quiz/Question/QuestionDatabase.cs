@@ -6,6 +6,6 @@ namespace GamifiedQuiz.Quiz.Question
     [Serializable]
     public class QuestionDatabase
     {
-        public List<QuestionData> questions;
+        public List<QuestionModel> questions;
     }
 }

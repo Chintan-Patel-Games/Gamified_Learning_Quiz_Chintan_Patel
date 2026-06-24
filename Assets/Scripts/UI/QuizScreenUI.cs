@@ -1,12 +1,13 @@
 using GamifiedQuiz.Quiz;
 using GamifiedQuiz.Quiz.Question;
+using GamifiedQuiz.Rewards.Chests;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace GamifiedQuiz.UI
 {
-    public class QuizScreenView : MonoBehaviour
+    public class QuizScreenUI : MonoBehaviour
     {
         [Header("Question")]
         [SerializeField] private TMP_Text questionText;
@@ -19,6 +20,12 @@ namespace GamifiedQuiz.UI
 
         [Header("Navigation")]
         [SerializeField] private Button nextButton;
+
+        [Header("Panels")]
+        [SerializeField] private GameObject quizPanel;
+        [SerializeField] private ResultScreenUI resultsPanel;
+
+        [SerializeField] private ChestDatabaseSO chestDatabase;
 
         private QuestionDatabase questionDatabase;
         private QuizService quizService;
@@ -74,7 +81,7 @@ namespace GamifiedQuiz.UI
 
         private void ShowQuestion(int index)
         {
-            QuestionData question = questionDatabase.questions[index];
+            QuestionModel question = questionDatabase.questions[index];
 
             questionText.text = question.question;
 
@@ -98,15 +105,6 @@ namespace GamifiedQuiz.UI
             }
         }
 
-        private void SelectAnswer(int index)
-        {
-            Debug.Log($"SelectAnswer called: {index}");
-
-            selectedAnswerIndex = index;
-
-            nextButton.interactable = true;
-        }
-
         private void NextQuestion()
         {
             CheckAnswer();
@@ -124,7 +122,7 @@ namespace GamifiedQuiz.UI
 
         private void CheckAnswer()
         {
-            QuestionData question = questionDatabase.questions[currentQuestionIndex];
+            QuestionModel question = questionDatabase.questions[currentQuestionIndex];
 
             if (selectedAnswerIndex == question.correctAnswer)
             {
@@ -139,8 +137,31 @@ namespace GamifiedQuiz.UI
             PlayerPrefs.SetInt("Score", score);
             PlayerPrefs.Save();
 
-            // Later:
-            // UIManager.Instance.ShowResultScreen();
+            ChestType chestType = GetChestType();
+            Debug.Log(chestDatabase);
+            ChestSO earnedChest = chestDatabase.GetChest(chestType);
+
+            resultsPanel.Initialize(
+                score,
+                score,
+                questionDatabase.questions.Count - score,
+                earnedChest);
+
+            quizPanel.SetActive(false);
+            resultsPanel.gameObject.SetActive(true);
+        }
+
+        private ChestType GetChestType()
+        {
+            float percentage = (float)score / questionDatabase.questions.Count * 100f;
+
+            if (percentage < 50f)
+                return ChestType.Bronze;
+
+            if (percentage <= 80f)
+                return ChestType.Silver;
+
+            return ChestType.Gold;
         }
     }
 }

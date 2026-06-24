@@ -16,7 +16,7 @@ namespace GamifiedQuiz.UI
         private void Start()
         {
             nameInput.text = PlayerPrefs.GetString("StudentName", "");
-            coinsText.text = "Total Coins : " + PlayerPrefs.GetInt("Coins", 0).ToString();
+            coinsText.text = PlayerPrefs.GetInt("Coins", 0).ToString();
             startButton.onClick.AddListener(StartQuiz);
         }
 

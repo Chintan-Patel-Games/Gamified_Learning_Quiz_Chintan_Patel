@@ -26,6 +26,11 @@ namespace GamifiedQuiz.UI
         [SerializeField] private GameObject quizPanel;
         [SerializeField] private ResultScreenUI resultsPanel;
 
+        [Header("Text Colors")]
+        [SerializeField] private Color normalColor = Color.white;
+        [SerializeField] private Color correctColor = Color.green;
+        [SerializeField] private Color wrongColor = Color.red;
+
         [SerializeField] private ChestDatabaseSO chestDatabase;
 
         private QuestionDatabase questionDatabase;
@@ -64,11 +69,9 @@ namespace GamifiedQuiz.UI
 
                     CheckAnswer();
 
-                    nextButton.interactable = true;
+                    ShowAnswerFeedback();
 
-                    // Optional:
-                    // Show correct/wrong visuals here
-                    // Play correct/wrong sounds here
+                    nextButton.interactable = true;
                 });
             }
 
@@ -77,18 +80,32 @@ namespace GamifiedQuiz.UI
             ShowQuestion(currentQuestionIndex);
         }
 
+        private void ShowAnswerFeedback()
+        {
+            QuestionModel question = questionDatabase.questions[currentQuestionIndex];
+
+            // Correct answer always becomes green
+            optionTexts[question.correctAnswer].color = correctColor;
+
+            // If player selected wrong answer, make it red
+            if (selectedAnswerIndex != question.correctAnswer)
+            {
+                optionTexts[selectedAnswerIndex].color = wrongColor;
+            }
+        }
+
         private void ShowQuestion(int index)
         {
             QuestionModel question = questionDatabase.questions[index];
 
             questionText.text = question.question;
 
-            progressText.text =
-                $"Questions ({index + 1}/{questionDatabase.questions.Count})";
+            progressText.text = $"Questions ({index + 1}/{questionDatabase.questions.Count})";
 
             for (int i = 0; i < optionTexts.Length; i++)
             {
                 optionTexts[i].text = question.options[i];
+                optionTexts[i].color = normalColor;
             }
 
             hasAnswered = false;
@@ -107,27 +124,23 @@ namespace GamifiedQuiz.UI
 
         private void CheckAnswer()
         {
-            QuestionModel question =
-                questionDatabase.questions[currentQuestionIndex];
+            QuestionModel question =questionDatabase.questions[currentQuestionIndex];
 
             if (selectedAnswerIndex == question.correctAnswer)
             {
                 score++;
 
-                // Optional:
-                // Play correct answer sound
+                SoundService.Instance.PlaySoundEffects(SoundType.CORRECT_CHOICE);
             }
             else
             {
-                // Optional:
-                // Play wrong answer sound
+                SoundService.Instance.PlaySoundEffects(SoundType.INCORRECT_CHOICE);
             }
         }
 
         private void NextQuestion()
         {
-            SoundService.Instance.PlaySoundEffects(
-                SoundType.UI_BUTTON_CLICK);
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
 
             currentQuestionIndex++;
 
@@ -147,6 +160,8 @@ namespace GamifiedQuiz.UI
             PlayerPrefs.SetInt("Score", score);
             PlayerPrefs.Save();
 
+            SoundService.Instance.PlaySoundEffects(SoundType.QUIZ_COMPLETE);
+
             ChestType chestType = GetChestType();
 
             ChestSO earnedChest = chestDatabase.GetChest(chestType);
@@ -163,8 +178,7 @@ namespace GamifiedQuiz.UI
 
         private ChestType GetChestType()
         {
-            float percentage =
-                (float)score / questionDatabase.questions.Count * 100f;
+            float percentage = (float)score / questionDatabase.questions.Count * 100f;
 
             if (percentage < 50f)
                 return ChestType.Bronze;

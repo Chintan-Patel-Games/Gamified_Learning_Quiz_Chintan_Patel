@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: SoundSO
   m_EditorClassIdentifier: 
   audioList:
-  - soundType: 3
-    audio: {fileID: 8300000, guid: 7b10645c958365b43ab276358514a0e0, type: 3}
   - soundType: 0
     audio: {fileID: 8300000, guid: bea93a38b71b64b598109b3a3b1a0048, type: 3}
+  - soundType: 6
+    audio: {fileID: 8300000, guid: 7b10645c958365b43ab276358514a0e0, type: 3}
+  - soundType: 3
+    audio: {fileID: 8300000, guid: 5fc1434270077e7449645d5b82829290, type: 3}
+  - soundType: 4
+    audio: {fileID: 8300000, guid: b7a2ec249fa502b498f901ac61ad0e88, type: 3}
+  - soundType: 2
+    audio: {fileID: 8300000, guid: c7ff679bb702c814fb1d68107677ce0f, type: 3}
+  - soundType: 5
+    audio: {fileID: 8300000, guid: 0e1643071214f03438c759692bd3dcef, type: 3}

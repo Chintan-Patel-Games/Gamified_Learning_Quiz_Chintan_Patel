@@ -74,6 +74,8 @@ namespace GamifiedQuiz.UI
                 rewardsText.text += $"{reward.rewardType} : {reward.amount}\n";
             }
 
+            SoundService.Instance.PlaySoundEffects(SoundType.CHEST_OPEN);
+
             openChestButton.interactable = false;
         }
 

@@ -1,3 +1,4 @@
+using GamifiedQuiz.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,7 @@ namespace GamifiedQuiz.UI
 
         private void StartQuiz()
         {
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
             PlayerPrefs.SetString("StudentName", nameInput.text);
             PlayerPrefs.Save();
             homePanel.SetActive(false);

@@ -216,32 +216,27 @@ namespace GamifiedQuiz.UI
 
         private void RestartQuiz()
         {
-            SoundService.Instance.PlaySoundEffects(
-                SoundType.UI_BUTTON_CLICK);
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
 
             quizScreenUI.RestartQuiz();
 
-            UIService.Instance.SwitchPanel(
-                UIPanel.Results,
-                UIPanel.Quiz);
+            UIService.Instance.SwitchPanel(UIPanel.Results, UIPanel.Quiz);
         }
 
         private void ReturnToHome()
         {
-            SoundService.Instance.PlaySoundEffects(
-                SoundType.UI_BUTTON_CLICK);
+            quizScreenUI.RestartQuiz();
+
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
 
             homePanel.Refresh();
 
-            UIService.Instance.SwitchPanel(
-                UIPanel.Results,
-                UIPanel.Home);
+            UIService.Instance.SwitchPanel(UIPanel.Results, UIPanel.Home);
         }
 
         private void CloseRewardsScreen()
         {
-            SoundService.Instance.PlaySoundEffects(
-                SoundType.UI_BUTTON_CLICK);
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
 
             rewardsCanvasGroup
                 .DOFade(0f, 0.3f)

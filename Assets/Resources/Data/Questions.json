@@ -49,6 +49,56 @@
         "Jupiter"
       ],
       "correctAnswer": 1
+    },
+    {
+      "question": "What do bees make?",
+      "options": [
+        "Milk",
+        "Honey",
+        "Bread",
+        "Cheese"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Which shape has three sides?",
+      "options": [
+        "Square",
+        "Circle",
+        "Triangle",
+        "Rectangle"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "What do plants need to grow?",
+      "options": [
+        "Sunlight",
+        "Chocolate",
+        "Plastic",
+        "Paper"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "question": "Which of these is a fruit?",
+      "options": [
+        "Carrot",
+        "Potato",
+        "Apple",
+        "Onion"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "How many legs does a spider have?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "correctAnswer": 1
     }
   ]
 }

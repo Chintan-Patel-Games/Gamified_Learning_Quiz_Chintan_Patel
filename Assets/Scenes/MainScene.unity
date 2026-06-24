@@ -3897,6 +3897,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1601884053}
     m_Modifications:
+    - target: {fileID: 1947051123127289865, guid: b0f4150f0885d054ba6100b942ba11d6, type: 3}
+      propertyPath: m_Name
+      value: TotalCoins_Txt
+      objectReference: {fileID: 0}
+    - target: {fileID: 3472677973214870966, guid: b0f4150f0885d054ba6100b942ba11d6, type: 3}
+      propertyPath: m_Name
+      value: TotalGems_Txt
+      objectReference: {fileID: 0}
     - target: {fileID: 4367202910085750461, guid: b0f4150f0885d054ba6100b942ba11d6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5064,6 +5072,7 @@ MonoBehaviour:
   coinsText: {fileID: 1393273461}
   gemsText: {fileID: 1320311076}
   startButton: {fileID: 1366405774}
+  quizScreenUI: {fileID: 376959642}
 --- !u!1001 &1639235322
 PrefabInstance:
   m_ObjectHideFlags: 0

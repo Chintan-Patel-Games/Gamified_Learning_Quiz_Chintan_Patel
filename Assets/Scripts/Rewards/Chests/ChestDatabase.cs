@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace GamifiedQuiz.Rewards.Chests
 {
-    [CreateAssetMenu(fileName = "ChestDatabase", menuName = "Gamified Quiz/Chest Database")]
+    [CreateAssetMenu(fileName = "ChestDatabase", menuName = "ScriptableObjects/Chest Database")]
     public class ChestDatabaseSO : ScriptableObject
     {
         public ChestSO bronzeChest;

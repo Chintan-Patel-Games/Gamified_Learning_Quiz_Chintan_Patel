@@ -1,5 +1,6 @@
 using GamifiedQuiz.Rewards;
 using GamifiedQuiz.Rewards.Chests;
+using GamifiedQuiz.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -73,17 +74,23 @@ namespace GamifiedQuiz.UI
                 rewardsText.text += $"{reward.rewardType} : {reward.amount}\n";
             }
 
+            SoundService.Instance.PlaySoundEffects(SoundType.CHEST_OPEN);
+
             openChestButton.interactable = false;
         }
 
         private void RestartQuiz()
         {
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
+
             UnityEngine.SceneManagement.SceneManager.LoadScene(
                 UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
         }
 
         private void CloseRewardsSreen()
         {
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
+
             rewardsPanel.SetActive(false);
         }
     }

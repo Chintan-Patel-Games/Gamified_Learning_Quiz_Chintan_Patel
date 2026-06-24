@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: BronzeChest
   m_EditorClassIdentifier: 
   chestType: 0
-  chestIcon: {fileID: 21300000, guid: 952326841b2574044b1a9a84e17482d0, type: 3}
+  closedChestIcon: {fileID: 21300000, guid: 952326841b2574044b1a9a84e17482d0, type: 3}
+  openChestIcon: {fileID: 21300000, guid: 19b95dff4b99d8e4488b07fa6379296c, type: 3}
   rewards:
   - rewardType: 0
     amount: 50

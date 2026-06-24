@@ -11,7 +11,10 @@ namespace GamifiedQuiz.UI
         [SerializeField] private TMP_InputField nameInput;
         [SerializeField] private TMP_Text coinsText;
         [SerializeField] private TMP_Text gemsText;
+
+        [Header("Buttons")]
         [SerializeField] private Button startButton;
+        [SerializeField] private Button quitButton;
 
         private void Start()
         {
@@ -20,6 +23,7 @@ namespace GamifiedQuiz.UI
             gemsText.text = PlayerPrefs.GetInt("Gems", 0).ToString();
 
             startButton.onClick.AddListener(StartQuiz);
+            quitButton.onClick.AddListener(QuitGame);
 
             PlayIntroAnimation();
         }
@@ -104,6 +108,12 @@ namespace GamifiedQuiz.UI
             nameInput.text = PlayerPrefs.GetString("StudentName", "");
             coinsText.text = PlayerPrefs.GetInt("Coins", 0).ToString();
             gemsText.text = PlayerPrefs.GetInt("Gems", 0).ToString();
+        }
+
+        private void QuitGame()
+        {
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
+            Application.Quit();
         }
     }
 }

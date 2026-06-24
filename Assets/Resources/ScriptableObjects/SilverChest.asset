@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: SilverChest
   m_EditorClassIdentifier: 
   chestType: 1
-  chestIcon: {fileID: 21300000, guid: cfb25f69f9637e44a99caa6b53c7cf03, type: 3}
+  closedChestIcon: {fileID: 21300000, guid: cfb25f69f9637e44a99caa6b53c7cf03, type: 3}
+  openChestIcon: {fileID: 21300000, guid: 4268af316d134ec41bf709e382abfac1, type: 3}
   rewards:
   - rewardType: 0
     amount: 100

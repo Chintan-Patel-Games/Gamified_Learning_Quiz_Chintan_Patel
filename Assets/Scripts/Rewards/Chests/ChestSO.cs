@@ -8,7 +8,9 @@ namespace GamifiedQuiz.Rewards.Chests
     {
         public ChestType chestType;
 
-        public Sprite chestIcon;
+        public Sprite closedChestIcon;
+
+        public Sprite openChestIcon;
 
         public List<RewardModel> rewards;
     }

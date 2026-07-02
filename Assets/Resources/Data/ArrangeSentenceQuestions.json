@@ -1,0 +1,143 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Mom called the doctor by using the hospital app.",
+      "instruction": "Can also be written as",
+      "options": [
+        "Mom called",
+        "the doctor",
+        "through",
+        "the hospital app",
+        ".",
+        "by"
+      ],
+      "correctAnswer": -1
+    },
+    {
+      "id": 2,
+      "question": "Dad transferred money by using Google Pay.",
+      "instruction": "Can also be written as",
+      "options": [
+        "Dad transferred",
+        "money",
+        "through",
+        "Google Pay",
+        ".",
+        "to"
+      ],
+      "correctAnswer": -1
+    },
+    {
+      "id": 3,
+      "question": "She pulled the string. The box opened.",
+      "instruction": "What does it mean?",
+      "options": [
+        "She opened",
+        "the box",
+        "by",
+        "pulling the string",
+        ".",
+        "for"
+      ],
+      "correctAnswer": -1
+    },
+    {
+      "id": 4,
+      "question": "Mom is carrying heavy bags. You want to help her.",
+      "instruction": "What will you say?",
+      "options": [
+        "Mom,",
+        "Can I",
+        "carry",
+        "your bags",
+        "?",
+        "Can you"
+      ],
+      "correctAnswer": -1
+    },
+    {
+      "id": 5,
+      "question": "You press the pillow, and it goes down easily.",
+      "instruction": "means",
+      "options": [
+        "The pillow",
+        "is",
+        "soft",
+        ".",
+        "hard"
+      ],
+      "correctAnswer": -1
+    },
+    {
+      "id": 6,
+      "question": "Sam gives his eraser to Riya for a short time and says, \"Use it, then give it back.\"",
+      "instruction": "What does it mean?",
+      "options": [
+        "Sam lends the eraser to Riya.",
+        "Sam borrows the eraser from Riya."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": 7,
+      "question": "Aarav holds an umbrella over his little sister so she does not get wet in the rain.",
+      "instruction": "What does it mean?",
+      "options": [
+        "Aarav protects his sister.",
+        "Aarav ignores his sister."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": 8,
+      "question": "Nia looks at the picture and says, \"This is a tiger.\"",
+      "instruction": "What does it mean?",
+      "options": [
+        "Nia identifies it.",
+        "Nia ignores it."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": 9,
+      "question": "Riya waits near the gate because Mom said she will come at 3 o'clock.",
+      "instruction": "What does it mean?",
+      "options": [
+        "Riya expects Mom to come.",
+        "Riya forgets Mom will come."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": 10,
+      "question": "careful",
+      "instruction": "Which situation shows careful?",
+      "options": [
+        "Nia crosses the road only when the signal is green.",
+        "Sam runs on the wet floor and falls down."
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": 11,
+      "question": "Sam is walking because his leg is hurt.",
+      "instruction": "Sam walks _____.",
+      "options": [
+        "slowly",
+        "quickly"
+      ],
+      "correctAnswer": 0
+    },
+    {
+      "id": 12,
+      "question": "Nia runs fast because the school bus is about to leave.",
+      "instruction": "Nia runs _____.",
+      "options": [
+        "quickly",
+        "slowly"
+      ],
+      "correctAnswer": 0
+    }
+  ]
+}

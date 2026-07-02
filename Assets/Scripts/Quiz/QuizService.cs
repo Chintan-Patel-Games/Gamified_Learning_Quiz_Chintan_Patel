@@ -5,13 +5,13 @@ namespace GamifiedQuiz.Quiz
 {
     public class QuizService
     {
-        public QuestionDatabase LoadQuestions()
+        public QuestionDatabase LoadQuestions(string resourcePath)
         {
-            TextAsset jsonFile = Resources.Load<TextAsset>("Data/Questions");
+            TextAsset jsonFile = Resources.Load<TextAsset>(resourcePath);
 
             if (jsonFile == null)
             {
-                Debug.LogError("Questions.json not found");
+                Debug.LogError($"JSON file not found at Resources/{resourcePath}");
                 return null;
             }
 

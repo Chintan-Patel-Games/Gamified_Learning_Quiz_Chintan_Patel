@@ -47,7 +47,7 @@ namespace GamifiedQuiz.UI
         private void Start()
         {
             quizService = new QuizService();
-            questionDatabase = quizService.LoadQuestions();
+            questionDatabase = quizService.LoadQuestions("Data/Questions");
 
             currentQuestionIndex = 0;
 

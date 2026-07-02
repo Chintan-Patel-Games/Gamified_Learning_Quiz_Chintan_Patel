@@ -1,3 +1,4 @@
+using GamifiedQuiz.Quiz;
 using GamifiedQuiz.Quiz.Question;
 using GamifiedQuiz.Sound;
 using System.Collections;
@@ -24,13 +25,19 @@ namespace GamifiedQuiz.UI
         [SerializeField] private TMP_Text questionText;
         [SerializeField] private TMP_Text instructionText;
 
-        [Header("Option Buttons")]
-        [SerializeField] private Button[] optionButtons;
+        [Header("Option Rows")]
+        [SerializeField] private Transform row1;
+        [SerializeField] private Transform row2;
+        [SerializeField] private float horizontalPadding = 40f;
+        [SerializeField] private float buttonHeight = 70f;
 
         [Header("Buttons")]
+        [SerializeField] private Button wordButtonPrefab;
         [SerializeField] private Button switchCardButton;
         [SerializeField] private Button checkButton;
         [SerializeField] private Button returnButton;
+
+        private ArrangeQuestionManager questionManager;
 
         public CardState CurrentState { get; private set; }
 
@@ -39,19 +46,27 @@ namespace GamifiedQuiz.UI
             switchCardButton.onClick.AddListener(OnSwitchCardPressed);
             checkButton.onClick.AddListener(OnCheckPressed);
             returnButton.onClick.AddListener(ReturnToHome);
+
+            questionManager = new ArrangeQuestionManager();
+            questionManager.LoadQuestions();
         }
 
         private void OnEnable()
         {
-            ShowQuestionView();
+            LoadCurrentQuestion();
         }
 
-        /// <summary>
-        /// Displays the current question.
-        /// </summary>
-        public void Initialize(int questionNumber, int totalQuestions, QuestionModel question)
+        private void LoadCurrentQuestion()
         {
-            headerText.text = $"Question {questionNumber}/{totalQuestions}";
+            QuestionModel question = questionManager.GetCurrentQuestion();
+
+            if (question == null)
+            {
+                Debug.LogError("No question found.");
+                return;
+            }
+
+            headerText.text = $"Question {questionManager.CurrentQuestionNumber}/{questionManager.TotalQuestions}";
             questionText.text = question.question;
             instructionText.text = question.instruction;
 
@@ -62,31 +77,46 @@ namespace GamifiedQuiz.UI
 
         private void PopulateOptions(string[] options)
         {
-            // Hide all buttons
-            for (int i = 0; i < optionButtons.Length; i++)
+            ClearRows();
+
+            int firstRowCount = Mathf.CeilToInt(options.Length / 2f);
+
+            for (int i = 0; i < options.Length; i++)
             {
-                optionButtons[i].gameObject.SetActive(false);
+                Transform parent = i < firstRowCount ? row1 : row2;
 
-                optionButtons[i].onClick.RemoveAllListeners();
-            }
+                Button button = Instantiate(wordButtonPrefab, parent);
 
-            // Show only required buttons
-            for (int i = 0; i < options.Length && i < optionButtons.Length; i++)
-            {
-                Button button = optionButtons[i];
+                TMP_Text text = button.GetComponentInChildren<TMP_Text>();
+                text.text = options[i];
 
-                button.gameObject.SetActive(true);
+                // Force TMP to calculate preferred size
+                text.ForceMeshUpdate();
 
-                TMP_Text buttonText = button.GetComponentInChildren<TMP_Text>();
-                buttonText.text = options[i];
+                RectTransform rect = button.GetComponent<RectTransform>();
+
+                Vector2 size = text.GetPreferredValues(options[i]);
+
+                rect.SetSizeWithCurrentAnchors(
+                    RectTransform.Axis.Horizontal,
+                    size.x + horizontalPadding);
+
+                rect.SetSizeWithCurrentAnchors(
+                    RectTransform.Axis.Vertical,
+                    buttonHeight);
 
                 int index = i;
-
-                button.onClick.AddListener(() =>
-                {
-                    OnOptionSelected(index);
-                });
+                button.onClick.AddListener(() => OnOptionSelected(index));
             }
+        }
+
+        private void ClearRows()
+        {
+            foreach (Transform child in row1)
+                Destroy(child.gameObject);
+
+            foreach (Transform child in row2)
+                Destroy(child.gameObject);
         }
 
         private void OnOptionSelected(int index)
@@ -141,12 +171,15 @@ namespace GamifiedQuiz.UI
 
             yield return new WaitForSeconds(2f);
 
-            Debug.Log("Load Next Question");
-
-            // TODO
-            // ArrangeQuestionManager.Instance.LoadNextQuestion();
-
-            ShowQuestionView();
+            if (questionManager.HasNextQuestion())
+            {
+                questionManager.NextQuestion();
+                LoadCurrentQuestion();
+            }
+            else
+            {
+                Debug.Log("Quiz Completed!");
+            }
         }
 
         private void ReturnToHome()

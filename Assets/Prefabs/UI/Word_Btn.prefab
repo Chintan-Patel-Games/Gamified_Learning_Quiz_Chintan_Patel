@@ -176,7 +176,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 100}
+  m_SizeDelta: {x: 0, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7519746008475076995
 CanvasRenderer:
@@ -295,4 +295,4 @@ MonoBehaviour:
   wordText: {fileID: 80657754262288542}
   button: {fileID: 7107765469334358863}
   horizontalPadding: 20
-  buttonHeight: 100
+  buttonHeight: 120

@@ -1,7 +1,10 @@
+using DG.Tweening;
 using GamifiedQuiz.Quiz;
 using GamifiedQuiz.Quiz.Question;
+using GamifiedQuiz.Rewards.Chests;
 using GamifiedQuiz.Sound;
 using GamifiedQuiz.UI.ArrangeSentence.View;
+using GamifiedQuiz.UI.Results.view;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,8 +28,17 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
         [SerializeField] private Button checkButton;
         [SerializeField] private Button returnButton;
 
+        [Header("Panels")]
+        [SerializeField] private CanvasGroup arrangeSentenceCanvasGroup;
+        [SerializeField] private ResultScreenUI resultsPanel;
+
+        [SerializeField] private ChestDatabaseSO chestDatabase;
+
         private ArrangeQuestionManager questionManager;
         private QuestionModel currentQuestion;
+        private int score;
+        private bool hasPenaltyApplied;
+        private bool isCheckingAnswer;
 
         public CardState CurrentState { get; private set; }
 
@@ -38,15 +50,21 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
 
             questionManager = new ArrangeQuestionManager();
             questionManager.LoadQuestions();
+
+            activityViewUI.OnAnswerCountChanged += UpdateCheckButton;
         }
 
         private void OnEnable()
         {
+            score = questionManager.TotalQuestions;
+            Debug.Log($"Total Score: {questionManager.TotalQuestions}");
             LoadCurrentQuestion();
         }
 
         private void LoadCurrentQuestion()
         {
+            hasPenaltyApplied = false;
+
             currentQuestion = questionManager.GetCurrentQuestion();
 
             if (currentQuestion == null)
@@ -83,6 +101,8 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
 
         private void OnSwitchCardPressed()
         {
+            SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
+
             if (CurrentState == CardState.Question)
             {
                 ShowActivityView();
@@ -93,19 +113,48 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
             }
         }
 
+        private void UpdateCheckButton(int answerCount)
+        {
+            checkButton.interactable = answerCount > 0;
+        }
+
         private void OnCheckPressed()
         {
+            if (isCheckingAnswer)
+                return;
+
+            isCheckingAnswer = true;
+
             bool isCorrect = activityViewUI.CheckAnswer(currentQuestion.correctOrder);
 
             if (isCorrect)
             {
                 Debug.Log("Correct!");
+                SoundService.Instance.PlaySoundEffects(SoundType.CORRECT_CHOICE);
+
                 StartCoroutine(LoadNextQuestionRoutine());
             }
             else
             {
-                Debug.Log("Wrong!");
+                SoundService.Instance.PlaySoundEffects(SoundType.INCORRECT_CHOICE);
+
+                StartCoroutine(OnWrongAnswer());
             }
+        }
+
+        private IEnumerator OnWrongAnswer()
+        {
+            yield return new WaitForSeconds(2f);
+
+            if (!hasPenaltyApplied)
+            {
+                score--;
+                hasPenaltyApplied = true;
+            }
+
+            Debug.Log("Wrong");
+
+            isCheckingAnswer = false;
         }
 
         private IEnumerator LoadNextQuestionRoutine()
@@ -121,18 +170,67 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
             {
                 questionManager.NextQuestion();
                 LoadCurrentQuestion();
+
+                isCheckingAnswer = false;
             }
             else
             {
+                FinishQuiz();
                 Debug.Log("Quiz Completed!");
+                SoundService.Instance.PlaySoundEffects(SoundType.QUIZ_COMPLETE);
             }
+        }
+
+        private void FinishQuiz()
+        {
+            PlayerPrefs.SetInt("Score", score);
+            PlayerPrefs.Save();
+
+            SoundService.Instance.PlaySoundEffects(SoundType.QUIZ_COMPLETE);
+
+            ChestType chestType = GetChestType();
+            ChestSO earnedChest = chestDatabase.GetChest(chestType);
+
+            int totalQuestions = questionManager.TotalQuestions;
+
+            resultsPanel.Initialize(
+                score,
+                score,
+                totalQuestions - score,
+                totalQuestions,
+                earnedChest);
+
+            arrangeSentenceCanvasGroup
+                .DOFade(0f, 0.5f)
+                .OnComplete(() =>
+                {
+                    UIService.Instance.SwitchPanel(UIPanel.ArrangeSentence, UIPanel.Results);
+                });
         }
 
         private void ReturnToHome()
         {
             SoundService.Instance.PlaySoundEffects(SoundType.UI_BUTTON_CLICK);
 
-            UIService.Instance.SwitchPanel(UIPanel.Quiz, UIPanel.Home);
+            UIService.Instance.SwitchPanel(UIPanel.ArrangeSentence, UIPanel.Home);
+        }
+
+        private ChestType GetChestType()
+        {
+            float percentage = (float)score / questionManager.TotalQuestions * 100f;
+
+            if (percentage < 50f)
+                return ChestType.Bronze;
+
+            if (percentage <= 80f)
+                return ChestType.Silver;
+
+            return ChestType.Gold;
+        }
+
+        private void OnDestroy()
+        {
+            activityViewUI.OnAnswerCountChanged -= UpdateCheckButton;
         }
     }
 }

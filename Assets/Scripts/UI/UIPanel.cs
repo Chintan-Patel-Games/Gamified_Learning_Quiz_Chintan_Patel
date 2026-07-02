@@ -4,6 +4,7 @@ namespace GamifiedQuiz.UI
     {
         Home,
         Quiz,
+        ArrangeSentence,
         Results
     }
 }

@@ -99,7 +99,7 @@ namespace GamifiedQuiz.UI.Home.view
                 PlayerPrefs.SetString("StudentName", nameInput.text);
                 PlayerPrefs.Save();
 
-                UIService.Instance.SwitchPanel(UIPanel.Home, UIPanel.Quiz);
+                UIService.Instance.SwitchPanel(UIPanel.Home, UIPanel.ArrangeSentence);
             });
         }
 

@@ -10,6 +10,7 @@ namespace GamifiedQuiz.UI
         [Header("Panels")]
         [SerializeField] private GameObject homePanel;
         [SerializeField] private GameObject quizPanel;
+        [SerializeField] private GameObject arrangeSentencePanel;
         [SerializeField] private GameObject resultsPanel;
 
         private Dictionary<UIPanel, GameObject> panels;
@@ -22,6 +23,7 @@ namespace GamifiedQuiz.UI
             {
                 { UIPanel.Home, homePanel },
                 { UIPanel.Quiz, quizPanel },
+                { UIPanel.ArrangeSentence, arrangeSentencePanel },
                 { UIPanel.Results, resultsPanel }
             };
         }

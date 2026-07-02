@@ -1,4 +1,5 @@
 using GamifiedQuiz.Quiz.Question;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -16,6 +17,8 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
 
         [Header("Prefab")]
         [SerializeField] private WordButtonUI wordButtonPrefab;
+
+        public event Action<int> OnAnswerCountChanged;
 
         private readonly List<WordButtonUI> spawnedButtons = new();
 
@@ -39,6 +42,8 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
 
                 wordBankUI.InsertButton(button);
             }
+
+            NotifyAnswerCountChanged();
         }
 
         private void ClearButtons()
@@ -71,6 +76,13 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
                 answerAreaUI.RemoveButton(button);
                 wordBankUI.InsertButton(button);
             }
+
+            NotifyAnswerCountChanged();
+        }
+
+        private void NotifyAnswerCountChanged()
+        {
+            OnAnswerCountChanged?.Invoke(answerAreaUI.Buttons.Count);
         }
 
         public bool CheckAnswer(int[] correctOrder)

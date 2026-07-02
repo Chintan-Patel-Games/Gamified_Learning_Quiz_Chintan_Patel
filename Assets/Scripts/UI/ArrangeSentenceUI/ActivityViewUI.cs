@@ -1,0 +1,91 @@
+using GamifiedQuiz.Quiz.Question;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+namespace GamifiedQuiz.UI.ArrangeSentence.View
+{
+    public class ActivityViewUI : MonoBehaviour
+    {
+        [Header("Instruction")]
+        [SerializeField] private TMP_Text instructionText;
+
+        [Header("Containers")]
+        [SerializeField] private AnswerAreaUI answerAreaUI;
+        [SerializeField] private WordBankUI wordBankUI;
+
+        [Header("Prefab")]
+        [SerializeField] private WordButtonUI wordButtonPrefab;
+
+        private readonly List<WordButtonUI> spawnedButtons = new();
+
+        public IReadOnlyList<WordButtonUI> WordButtons => spawnedButtons;
+
+        public void Initialize(QuestionModel question)
+        {
+            instructionText.text = question.instruction;
+
+            ClearButtons();
+
+            for (int i = 0; i < question.options.Length; i++)
+            {
+                WordButtonUI button = Instantiate(wordButtonPrefab);
+
+                button.Initialize(question.options[i], i);
+
+                button.OnClicked += OnWordClicked;
+
+                spawnedButtons.Add(button);
+
+                wordBankUI.InsertButton(button);
+            }
+        }
+
+        private void ClearButtons()
+        {
+            foreach (WordButtonUI button in spawnedButtons)
+            {
+                if (button == null)
+                    continue;
+
+                button.OnClicked -= OnWordClicked;
+
+                Destroy(button.gameObject);
+            }
+
+            spawnedButtons.Clear();
+
+            wordBankUI.Clear();
+            answerAreaUI.Clear();
+        }
+
+        private void OnWordClicked(WordButtonUI button)
+        {
+            if (button.CurrentState == WordButtonUI.WordButtonState.WordBank)
+            {
+                wordBankUI.RemoveButton(button);
+                answerAreaUI.InsertButton(button);
+            }
+            else
+            {
+                answerAreaUI.RemoveButton(button);
+                wordBankUI.InsertButton(button);
+            }
+        }
+
+        public bool CheckAnswer(int[] correctOrder)
+        {
+            return answerAreaUI.CheckAnswer(correctOrder);
+        }
+
+        public void Show()
+        {
+            gameObject.SetActive(true);
+        }
+
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
+    }
+}

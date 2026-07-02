@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GamifiedQuiz.UI
+namespace GamifiedQuiz.UI.Home.view
 {
     public class HomeScreenUI : MonoBehaviour
     {

@@ -2,14 +2,20 @@ using DG.Tweening;
 using GamifiedQuiz.Rewards;
 using GamifiedQuiz.Rewards.Chests;
 using GamifiedQuiz.Sound;
+using GamifiedQuiz.UI.Home.view;
+using GamifiedQuiz.UI.Quiz.view;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GamifiedQuiz.UI
+namespace GamifiedQuiz.UI.Results.view
 {
     public class ResultScreenUI : MonoBehaviour
     {
+        [Header("UI Panels")]
+        [SerializeField] private QuizScreenUI quizScreenUI;
+        [SerializeField] private HomeScreenUI homePanel;
+
         [Header("Results")]
         [SerializeField] private TMP_Text scoreText;
         [SerializeField] private TMP_Text correctText;
@@ -32,10 +38,6 @@ namespace GamifiedQuiz.UI
         [SerializeField] private Button restartButton;
         [SerializeField] private Button homeButton;
         [SerializeField] private Button closeButton;
-
-        [Header("UI Panels")]
-        [SerializeField] private QuizScreenUI quizScreenUI;
-        [SerializeField] private HomeScreenUI homePanel;
 
         private ChestSO earnedChest;
         private RewardService rewardService;

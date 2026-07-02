@@ -865,6 +865,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6612e03e98c0dd04e8998e57811d84a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  quizScreenUI: {fileID: 376959642}
+  homePanel: {fileID: 1601884056}
   scoreText: {fileID: 1529437516}
   correctText: {fileID: 1601384327}
   wrongText: {fileID: 295803587}
@@ -881,8 +883,6 @@ MonoBehaviour:
   restartButton: {fileID: 440693073}
   homeButton: {fileID: 1736559802}
   closeButton: {fileID: 1467516308}
-  quizScreenUI: {fileID: 376959642}
-  homePanel: {fileID: 1601884056}
 --- !u!1 &247806263
 GameObject:
   m_ObjectHideFlags: 0
@@ -1283,6 +1283,7 @@ GameObject:
   m_Component:
   - component: {fileID: 346212825}
   - component: {fileID: 346212826}
+  - component: {fileID: 346212827}
   m_Layer: 5
   m_Name: ActivityView
   m_TagString: Untagged
@@ -1321,6 +1322,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 346212824}
   m_CullTransparentMesh: 1
+--- !u!114 &346212827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 346212824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18af495c92281e24d859227a6e62ffac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  instructionText: {fileID: 1191262438}
+  answerAreaUI: {fileID: 2141816148}
+  wordBankUI: {fileID: 871579144}
+  wordButtonPrefab: {fileID: 3365160738752686252, guid: b3ad565e220f84d41b05dc883253f39d, type: 3}
 --- !u!1 &376959638
 GameObject:
   m_ObjectHideFlags: 0
@@ -3114,6 +3131,7 @@ GameObject:
   - component: {fileID: 871579139}
   - component: {fileID: 871579142}
   - component: {fileID: 871579143}
+  - component: {fileID: 871579144}
   m_Layer: 5
   m_Name: WordBankContainer
   m_TagString: Untagged
@@ -3180,6 +3198,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &871579144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871579138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b10bbf11961c138438ad23e6dc3dace0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  row1: {fileID: 862634573}
+  row2: {fileID: 1089592308}
 --- !u!1 &880331827
 GameObject:
   m_ObjectHideFlags: 0
@@ -4817,6 +4849,92 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1303561002}
   m_CullTransparentMesh: 1
+--- !u!1 &1312941965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1312941966}
+  - component: {fileID: 1312941969}
+  - component: {fileID: 1312941968}
+  - component: {fileID: 1312941967}
+  m_Layer: 5
+  m_Name: WordRow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1312941966
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312941965}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2141816144}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1312941967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312941965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 2
+  m_VerticalFit: 2
+--- !u!114 &1312941968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312941965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 3
+  m_Spacing: 15
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!222 &1312941969
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312941965}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1320311074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5612,6 +5730,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1520105769}
   - component: {fileID: 1520105770}
+  - component: {fileID: 1520105771}
   m_Layer: 5
   m_Name: QustionView
   m_TagString: Untagged
@@ -5648,6 +5767,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1520105768}
   m_CullTransparentMesh: 1
+--- !u!114 &1520105771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520105768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f078ade19e2957a4d8bbdc8f69fca23b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  headerText: {fileID: 1871101728}
+  questionText: {fileID: 74909334}
 --- !u!1 &1524999274
 GameObject:
   m_ObjectHideFlags: 0
@@ -6010,7 +6143,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1553413293
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6096,16 +6229,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67a63ad1c9cfb804d95a4e6103492a36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  questionView: {fileID: 1520105768}
-  activityView: {fileID: 346212824}
-  headerText: {fileID: 1871101728}
-  questionText: {fileID: 74909334}
-  instructionText: {fileID: 1191262438}
-  row1: {fileID: 862634573}
-  row2: {fileID: 1089592308}
-  horizontalPadding: 40
-  buttonHeight: 70
-  wordButtonPrefab: {fileID: 7107765469334358863, guid: b3ad565e220f84d41b05dc883253f39d, type: 3}
+  questionViewUI: {fileID: 1520105771}
+  activityViewUI: {fileID: 346212827}
   switchCardButton: {fileID: 1391827805}
   checkButton: {fileID: 1541278107}
   returnButton: {fileID: 385238603}
@@ -8495,6 +8620,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2141816144}
   - component: {fileID: 2141816147}
+  - component: {fileID: 2141816148}
   m_Layer: 5
   m_Name: SentenceContainer
   m_TagString: Untagged
@@ -8513,7 +8639,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1312941966}
   m_Father: {fileID: 346212825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
@@ -8529,6 +8656,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2141816143}
   m_CullTransparentMesh: 1
+--- !u!114 &2141816148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2141816143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec84fcec4d3e4746939a0efff57907c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  answerRow: {fileID: 1312941966}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

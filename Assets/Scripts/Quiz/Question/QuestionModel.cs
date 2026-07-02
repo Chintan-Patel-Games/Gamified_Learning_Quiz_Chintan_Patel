@@ -12,5 +12,6 @@ namespace GamifiedQuiz.Quiz.Question
         public string[] options;
 
         public int correctAnswer;
+        public int[] correctOrder;
     }
 }

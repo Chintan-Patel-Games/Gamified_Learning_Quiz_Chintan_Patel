@@ -1,13 +1,14 @@
 using DG.Tweening;
 using GamifiedQuiz.Quiz;
 using GamifiedQuiz.Quiz.Question;
+using GamifiedQuiz.UI.Results.view;
 using GamifiedQuiz.Rewards.Chests;
 using GamifiedQuiz.Sound;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace GamifiedQuiz.UI
+namespace GamifiedQuiz.UI.Quiz.view
 {
     public class QuizScreenUI : MonoBehaviour
     {

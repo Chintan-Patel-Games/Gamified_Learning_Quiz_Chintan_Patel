@@ -294,5 +294,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wordText: {fileID: 80657754262288542}
   button: {fileID: 7107765469334358863}
+  buttonImage: {fileID: 1202211388261743199}
+  defaultSprite: {fileID: -8111322212487550922, guid: 4edd415ab2cd6784ea5e7905122a703d, type: 3}
+  correctSprite: {fileID: -6029991969101318831, guid: c77a20011fee4694cb75577a7509ffda, type: 3}
+  wrongSprite: {fileID: 5014669083926033807, guid: f05ec7f8583bfa3468fb8958e87e24d9, type: 3}
   horizontalPadding: 20
   buttonHeight: 120
+  clickScale: 0.9
+  clickDuration: 0.08
+  arrivalScale: 0.9
+  arrivalDuration: 0.2
+  arrivalEase: 27

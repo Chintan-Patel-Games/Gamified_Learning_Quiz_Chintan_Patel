@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static GamifiedQuiz.UI.ArrangeSentence.View.WordButtonUI;
 
 namespace GamifiedQuiz.UI.ArrangeSentence.View
 {
@@ -49,18 +50,37 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
             return words;
         }
 
-        public bool CheckAnswer(int[] correctOrder)
+        public bool ValidateAnswer(int[] correctOrder)
         {
             if (buttons.Count != correctOrder.Length)
                 return false;
 
-            for (int i = 0; i < correctOrder.Length; i++)
+            bool allCorrect = true;
+
+            for (int i = 0; i < buttons.Count; i++)
             {
-                if (buttons[i].OptionIndex != correctOrder[i])
-                    return false;
+                WordButtonUI button = buttons[i];
+
+                if (button.OptionIndex == correctOrder[i])
+                {
+                    button.SetValidationState(ValidationState.Correct);
+                }
+                else
+                {
+                    button.SetValidationState(ValidationState.Wrong);
+                    allCorrect = false;
+                }
             }
 
-            return true;
+            return allCorrect;
+        }
+
+        public void ResetValidation()
+        {
+            foreach (WordButtonUI button in buttons)
+            {
+                button.SetValidationState(ValidationState.Default);
+            }
         }
     }
 }

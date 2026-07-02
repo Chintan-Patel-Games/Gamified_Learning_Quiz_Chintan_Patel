@@ -31,6 +31,7 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
         [Header("Panels")]
         [SerializeField] private CanvasGroup arrangeSentenceCanvasGroup;
         [SerializeField] private ResultScreenUI resultsPanel;
+        [SerializeField] private QuizCardUI quizCard;
 
         [SerializeField] private ChestDatabaseSO chestDatabase;
 
@@ -57,7 +58,6 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
         private void OnEnable()
         {
             score = questionManager.TotalQuestions;
-            Debug.Log($"Total Score: {questionManager.TotalQuestions}");
             LoadCurrentQuestion();
         }
 
@@ -105,11 +105,17 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
 
             if (CurrentState == CardState.Question)
             {
-                ShowActivityView();
+                quizCard.PlayFlip(() =>
+                {
+                    ShowActivityView();
+                });
             }
             else
             {
-                ShowQuestionView();
+                quizCard.PlayFlip(() =>
+                {
+                    ShowQuestionView();
+                });
             }
         }
 
@@ -129,7 +135,6 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
 
             if (isCorrect)
             {
-                Debug.Log("Correct!");
                 SoundService.Instance.PlaySoundEffects(SoundType.CORRECT_CHOICE);
 
                 StartCoroutine(LoadNextQuestionRoutine());
@@ -151,8 +156,6 @@ namespace GamifiedQuiz.UI.ArrangeSentenceUI
                 score--;
                 hasPenaltyApplied = true;
             }
-
-            Debug.Log("Wrong");
 
             isCheckingAnswer = false;
         }

@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using TMPro;
 using UnityEngine;
@@ -14,13 +15,35 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
             AnswerArea
         }
 
+        public enum ValidationState
+        {
+            Default,
+            Correct,
+            Wrong
+        }
+
         [Header("References")]
         [SerializeField] private TMP_Text wordText;
         [SerializeField] private Button button;
 
-        [Header("Settings")]
+        [Header("References")]
+        [SerializeField] private Image buttonImage;
+
+        [Header("Sprites")]
+        [SerializeField] private Sprite defaultSprite;
+        [SerializeField] private Sprite correctSprite;
+        [SerializeField] private Sprite wrongSprite;
+
+        [Header("Layout")]
         [SerializeField] private float horizontalPadding = 40f;
         [SerializeField] private float buttonHeight = 70f;
+
+        [Header("Animation")]
+        [SerializeField] private float clickScale = 0.9f;
+        [SerializeField] private float clickDuration = 0.08f;
+        [SerializeField] private float arrivalScale = 0.9f;
+        [SerializeField] private float arrivalDuration = 0.20f;
+        [SerializeField] private Ease arrivalEase = Ease.OutBack;
 
         public string Word { get; private set; }
 
@@ -57,8 +80,38 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
             ResizeButton();
         }
 
+        public void SetValidationState(ValidationState state)
+        {
+            switch (state)
+            {
+                case ValidationState.Default:
+                    buttonImage.sprite = defaultSprite;
+                    break;
+
+                case ValidationState.Correct:
+                    buttonImage.sprite = correctSprite;
+                    break;
+
+                case ValidationState.Wrong:
+                    buttonImage.sprite = wrongSprite;
+                    break;
+            }
+
+            PlayValidationAnimation();
+        }
+
+        private void PlayValidationAnimation()
+        {
+            transform.DOKill();
+
+            transform.localScale = Vector3.one;
+
+            transform
+                .DOPunchScale(Vector3.one * 0.1f, 0.2f);
+        }
+
         /// <summary>
-        /// Resizes the button according to its text.
+        /// Resize according to text.
         /// </summary>
         private void ResizeButton()
         {
@@ -74,23 +127,41 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
         }
 
         /// <summary>
-        /// Moves the button to word bank.
+        /// Move to Word Bank.
         /// </summary>
         public void MoveToWordBank(Transform parent)
         {
             transform.SetParent(parent, false);
 
             CurrentState = WordButtonState.WordBank;
+
+            PlayArrivalAnimation();
         }
 
         /// <summary>
-        /// Moves the button to answer area.
+        /// Move to Answer Area.
         /// </summary>
         public void MoveToAnswerArea(Transform parent)
         {
             transform.SetParent(parent, false);
 
             CurrentState = WordButtonState.AnswerArea;
+
+            PlayArrivalAnimation();
+        }
+
+        /// <summary>
+        /// Small pop animation after moving.
+        /// </summary>
+        private void PlayArrivalAnimation()
+        {
+            transform.DOKill();
+
+            transform.localScale = Vector3.one * arrivalScale;
+
+            transform
+                .DOScale(1f, arrivalDuration)
+                .SetEase(arrivalEase);
         }
 
         /// <summary>
@@ -102,16 +173,31 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
         }
 
         /// <summary>
-        /// Called when the button is clicked.
+        /// Button click animation.
         /// </summary>
         private void HandleClick()
         {
-            OnClicked?.Invoke(this);
+            transform.DOKill();
+
+            Sequence sequence = DOTween.Sequence();
+
+            sequence.Append(
+                transform.DOScale(clickScale, clickDuration));
+
+            sequence.Append(
+                transform.DOScale(1f, clickDuration));
+
+            sequence.OnComplete(() =>
+            {
+                OnClicked?.Invoke(this);
+            });
         }
 
         private void OnDestroy()
         {
             button.onClick.RemoveListener(HandleClick);
+
+            transform.DOKill();
         }
     }
 }

@@ -18,6 +18,9 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
         [Header("Prefab")]
         [SerializeField] private WordButtonUI wordButtonPrefab;
 
+        [Header("Panel")]
+        [SerializeField] private RectTransform animationLayer;
+
         public event Action<int> OnAnswerCountChanged;
 
         private readonly List<WordButtonUI> spawnedButtons = new();
@@ -35,6 +38,8 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
                 WordButtonUI button = Instantiate(wordButtonPrefab);
 
                 button.Initialize(question.options[i], i);
+
+                button.SetValidationState(WordButtonUI.ValidationState.Default);
 
                 button.OnClicked += OnWordClicked;
 
@@ -66,6 +71,8 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
 
         private void OnWordClicked(WordButtonUI button)
         {
+            answerAreaUI.ResetValidation();
+
             if (button.CurrentState == WordButtonUI.WordButtonState.WordBank)
             {
                 wordBankUI.RemoveButton(button);
@@ -87,7 +94,7 @@ namespace GamifiedQuiz.UI.ArrangeSentence.View
 
         public bool CheckAnswer(int[] correctOrder)
         {
-            return answerAreaUI.CheckAnswer(correctOrder);
+            return answerAreaUI.ValidateAnswer(correctOrder);
         }
 
         public void Show()

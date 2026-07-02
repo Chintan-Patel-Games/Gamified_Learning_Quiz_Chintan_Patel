@@ -1338,6 +1338,7 @@ MonoBehaviour:
   answerAreaUI: {fileID: 2141816148}
   wordBankUI: {fileID: 871579144}
   wordButtonPrefab: {fileID: 3365160738752686252, guid: b3ad565e220f84d41b05dc883253f39d, type: 3}
+  animationLayer: {fileID: 0}
 --- !u!1 &376959638
 GameObject:
   m_ObjectHideFlags: 0
@@ -6085,7 +6086,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1553413293
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6178,6 +6179,7 @@ MonoBehaviour:
   returnButton: {fileID: 385238603}
   arrangeSentenceCanvasGroup: {fileID: 1553413294}
   resultsPanel: {fileID: 140482916}
+  quizCard: {fileID: 1992169307}
   chestDatabase: {fileID: 11400000, guid: 61ee0f7cb8ace5b43ae29a82180a7fa6, type: 2}
 --- !u!1 &1580112355
 GameObject:
@@ -8140,6 +8142,7 @@ GameObject:
   - component: {fileID: 1992169304}
   - component: {fileID: 1992169306}
   - component: {fileID: 1992169305}
+  - component: {fileID: 1992169307}
   m_Layer: 5
   m_Name: QuizCard
   m_TagString: Untagged
@@ -8206,6 +8209,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1992169303}
   m_CullTransparentMesh: 1
+--- !u!114 &1992169307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992169303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11f96d7202eac0d42acc1279a939944f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flipDuration: 0.2
+  punchScale: 0.08
+  punchDuration: 0.2
 --- !u!1 &2011447033
 GameObject:
   m_ObjectHideFlags: 0

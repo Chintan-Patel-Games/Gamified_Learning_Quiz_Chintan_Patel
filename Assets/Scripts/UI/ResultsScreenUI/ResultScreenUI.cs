@@ -222,7 +222,7 @@ namespace GamifiedQuiz.UI.Results.view
 
             quizScreenUI.RestartQuiz();
 
-            UIService.Instance.SwitchPanel(UIPanel.Results, UIPanel.Quiz);
+            UIService.Instance.SwitchPanel(UIPanel.Results, UIPanel.ArrangeSentence);
         }
 
         private void ReturnToHome()
